@@ -1,34 +1,34 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "splitwise-mcp",
-  "owner": {
-    "name": "Chris Hall",
-    "email": "chris.c.hall@gmail.com"
-  },
-  "metadata": {
-    "description": "MCP server for Splitwise — natural-language expense and group management via the Splitwise API",
-    "version": "3.7.1"
-  },
-  "plugins": [
-    {
-      "name": "splitwise-mcp",
-      "displayName": "Splitwise",
-      "source": "./",
-      "description": "MCP server for Splitwise — manage expenses, groups, and friends via natural language",
-      "version": "3.7.1",
-      "author": {
-        "name": "Chris Hall"
-      },
-      "homepage": "https://github.com/chrischall/splitwise-mcp",
-      "repository": "https://github.com/chrischall/splitwise-mcp",
-      "license": "MIT",
-      "keywords": [
-        "splitwise",
-        "expenses",
-        "mcp",
-        "finance"
-      ],
-      "category": "finance"
-    }
-  ]
+    "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+    "name": "splitwise-mcp",
+    "owner": {
+        "name": "Chris Hall",
+        "email": "chris.c.hall@gmail.com"
+    },
+    "metadata": {
+        "description": "MCP server for Splitwise \u2014 natural-language expense and group management via the Splitwise API",
+        "version": "3.7.2"
+    },
+    "plugins": [
+        {
+            "name": "splitwise-mcp",
+            "displayName": "Splitwise",
+            "source": "./",
+            "description": "MCP server for Splitwise \u2014 manage expenses, groups, and friends via natural language",
+            "version": "3.7.2",
+            "author": {
+                "name": "Chris Hall"
+            },
+            "homepage": "https://github.com/chrischall/splitwise-mcp",
+            "repository": "https://github.com/chrischall/splitwise-mcp",
+            "license": "MIT",
+            "keywords": [
+                "splitwise",
+                "expenses",
+                "mcp",
+                "finance"
+            ],
+            "category": "finance"
+        }
+    ]
 }

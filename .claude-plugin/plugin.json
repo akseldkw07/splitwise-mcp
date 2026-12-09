@@ -1,21 +1,21 @@
 {
-  "name": "splitwise-mcp",
-  "displayName": "Splitwise",
-  "version": "3.7.1",
-  "description": "MCP server for Splitwise — natural-language expense and group management via the Splitwise API",
-  "author": {
-    "name": "Chris Hall",
-    "email": "chris.c.hall@gmail.com"
-  },
-  "homepage": "https://github.com/chrischall/splitwise-mcp",
-  "repository": "https://github.com/chrischall/splitwise-mcp",
-  "license": "MIT",
-  "keywords": [
-    "splitwise",
-    "expenses",
-    "mcp",
-    "finance"
-  ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+    "name": "splitwise-mcp",
+    "displayName": "Splitwise",
+    "version": "3.7.2",
+    "description": "MCP server for Splitwise \u2014 natural-language expense and group management via the Splitwise API",
+    "author": {
+        "name": "Chris Hall",
+        "email": "chris.c.hall@gmail.com"
+    },
+    "homepage": "https://github.com/chrischall/splitwise-mcp",
+    "repository": "https://github.com/chrischall/splitwise-mcp",
+    "license": "MIT",
+    "keywords": [
+        "splitwise",
+        "expenses",
+        "mcp",
+        "finance"
+    ],
+    "skills": "./skills/",
+    "mcpServers": "./.mcp.json"
 }

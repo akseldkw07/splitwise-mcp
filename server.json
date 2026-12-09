@@ -1,43 +1,43 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.chrischall/splitwise-mcp",
-  "description": "Splitwise expense and group management for Claude — shared expenses, settle up, friends",
-  "repository": {
-    "url": "https://github.com/chrischall/splitwise-mcp",
-    "source": "github"
-  },
-  "version": "3.7.1",
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "splitwise-mcp",
-      "version": "3.7.1",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "io.github.chrischall/splitwise-mcp",
+    "description": "Splitwise expense and group management for Claude \u2014 shared expenses, settle up, friends",
+    "repository": {
+        "url": "https://github.com/chrischall/splitwise-mcp",
+        "source": "github"
+    },
+    "version": "3.7.2",
+    "packages": [
         {
-          "name": "SPLITWISE_API_KEY",
-          "description": "Your Splitwise API key (splitwise.com/apps/api)",
-          "isRequired": true,
-          "format": "string",
-          "isSecret": true
-        },
-        {
-          "name": "SPLITWISE_OUTPUT_DIR",
-          "description": "Directory sw_get_receipt writes downloaded receipts into (default: ~/Downloads/splitwise-mcp)",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": false
-        },
-        {
-          "name": "SPLITWISE_INPUT_DIR",
-          "description": "Directory receipt.path may read uploads from (unset: receipts are accepted as base64 only)",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": false
+            "registryType": "npm",
+            "identifier": "splitwise-mcp",
+            "version": "3.7.2",
+            "transport": {
+                "type": "stdio"
+            },
+            "environmentVariables": [
+                {
+                    "name": "SPLITWISE_API_KEY",
+                    "description": "Your Splitwise API key (splitwise.com/apps/api)",
+                    "isRequired": true,
+                    "format": "string",
+                    "isSecret": true
+                },
+                {
+                    "name": "SPLITWISE_OUTPUT_DIR",
+                    "description": "Directory sw_get_receipt writes downloaded receipts into (default: ~/Downloads/splitwise-mcp)",
+                    "isRequired": false,
+                    "format": "string",
+                    "isSecret": false
+                },
+                {
+                    "name": "SPLITWISE_INPUT_DIR",
+                    "description": "Directory receipt.path may read uploads from (unset: receipts are accepted as base64 only)",
+                    "isRequired": false,
+                    "format": "string",
+                    "isSecret": false
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
