@@ -1,5 +1,45 @@
 # Changelog
 
+## [3.10.1](https://github.com/chrischall/splitwise-mcp/compare/v3.10.0...v3.10.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **expenses:** refuse linking an existing expense to an imported transaction ([#306](https://github.com/chrischall/splitwise-mcp/issues/306)) ([91d258b](https://github.com/chrischall/splitwise-mcp/commit/91d258bcc3cd9414e6eaa9dfe86098b8b2cf0ca6))
+
+## [3.10.0](https://github.com/chrischall/splitwise-mcp/compare/v3.9.0...v3.10.0) (2026-12-21)
+
+
+### Features
+
+* link an existing expense to an imported transaction via sw_update_expense ([#304](https://github.com/chrischall/splitwise-mcp/issues/304)) ([3df4fa0](https://github.com/chrischall/splitwise-mcp/commit/3df4fa06684331ae05943795246967ad02c94ee3))
+
+## [3.9.0](https://github.com/chrischall/splitwise-mcp/compare/v3.8.0...v3.9.0) (2026-12-21)
+
+
+### Features
+
+* **imports:** add an unlogged-only filter for imported transactions ([#302](https://github.com/chrischall/splitwise-mcp/issues/302)) ([4dea797](https://github.com/chrischall/splitwise-mcp/commit/4dea797a0277e7a7bf3375207334b1e7589e4746))
+
+## [3.8.0](https://github.com/chrischall/splitwise-mcp/compare/v3.7.4...v3.8.0) (2026-12-21)
+
+
+### Features
+
+* **imports:** add OAuth 1.0a v4 imported-transaction tools ([#298](https://github.com/chrischall/splitwise-mcp/issues/298)) ([e55a03b](https://github.com/chrischall/splitwise-mcp/commit/e55a03bd99b0778873659a5b0fc0726f8c63d396))
+
+
+### Documentation
+
+* **readme:** document the imported-transaction tools and OAuth settings ([#301](https://github.com/chrischall/splitwise-mcp/issues/301)) ([bc08426](https://github.com/chrischall/splitwise-mcp/commit/bc08426f757531e7d4c55153e0a327d3da8fddc5))
+
+## [3.7.4](https://github.com/chrischall/splitwise-mcp/compare/v3.7.3...v3.7.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** bump unpdf from 3.0.0 to 3.1.0 in the production-dependencies group ([#296](https://github.com/chrischall/splitwise-mcp/issues/296)) ([4b143de](https://github.com/chrischall/splitwise-mcp/commit/4b143de0ea16365df9afe22bbd7df1671d093646))
+
 ## [3.7.3](https://github.com/chrischall/splitwise-mcp/compare/v3.7.2...v3.7.3) (2026-12-18)
 
 

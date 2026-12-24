@@ -199,4 +199,70 @@ describe('sw_create_expense defaults', () => {
       expect(result.isError).toBeFalsy();
     });
   });
+
+  // Logging an imported bank/card transaction: the id rides through to the
+  // create_expense body, and the reply says whether Splitwise actually linked
+  // it (expenses[0].transaction_id) — an unlinked create is not an error (the
+  // expense exists; throwing would invite a duplicate) but must not read as one
+  // that marked the transaction used.
+  describe('imported_transaction_id', () => {
+    const ARGS = { group_id: 5, description: 'Blue Bottle Coffee', cost: '42.50', split_equally: true, imported_transaction_id: 'txn-uuid-1' };
+
+    function created(expense: Record<string, unknown>) {
+      fake();
+      const base = mockRequest.getMockImplementation()!;
+      mockRequest.mockImplementation(async (method: string, path: string, body?: unknown) =>
+        method === 'POST' ? ({ expenses: [{ id: 999, deleted_at: null, ...expense }] } as never) : base(method, path, body),
+      );
+    }
+
+    it('is sent in the create body, and a linked expense reports imported_transaction_linked:true', async () => {
+      created({ transaction_id: 'txn-uuid-1', transaction_method: 'imported_transaction' });
+      const { result } = await confirmedCall(harness, mockRequest, 'sw_create_expense', ARGS);
+      expect(result.isError).toBeFalsy();
+      expect(posted()).toMatchObject({ imported_transaction_id: 'txn-uuid-1', description: 'Blue Bottle Coffee' });
+      const out = parseToolResult<Record<string, unknown>>(result);
+      expect(out.imported_transaction_linked).toBe(true);
+      expect(out).not.toHaveProperty('warning');
+    });
+
+    it('says so, without failing, when Splitwise created the expense but did not link it', async () => {
+      created({ transaction_id: null, transaction_method: 'offline' });
+      const { result } = await confirmedCall(harness, mockRequest, 'sw_create_expense', ARGS);
+      expect(result.isError).toBeFalsy();
+      const out = parseToolResult<Record<string, unknown>>(result);
+      expect(out.imported_transaction_linked).toBe(false);
+      expect(String(out.warning)).toMatch(/expense 999.*not linked.*txn-uuid-1/i);
+    });
+
+    it('adds nothing when no imported_transaction_id was passed', async () => {
+      created({});
+      const { result } = await confirmedCall(harness, mockRequest, 'sw_create_expense', { group_id: 5, description: 'Groceries', cost: '20.00', split_equally: true });
+      expect(parseToolResult<Record<string, unknown>>(result)).not.toHaveProperty('imported_transaction_linked');
+    });
+  });
+  // Splitwise links a bank transaction only when the expense is created. Live
+  // probes (2026-12-21): update_expense rejects imported_transaction_id with a
+  // 400. Refused here rather than dropped from the schema, because zod would
+  // strip it and send an update that changes nothing but may notify people.
+  describe('sw_update_expense imported_transaction_id', () => {
+    it.each([{}, { description: 'x' }])('is refused before any request, with the way out (%o)', async (extra) => {
+      const result = await harness.callTool('sw_update_expense', { expense_id: 77, imported_transaction_id: 'txn-uuid-2', ...extra });
+      expect(result.isError).toBe(true);
+      const text = (result.content as Array<{ text: string }>)[0].text;
+      expect(text).toMatch(/cannot link an existing expense/i);
+      expect(text).toContain('sw_create_expense');
+      expect(text).toMatch(/marker/);
+      expect(mockRequest).not.toHaveBeenCalled();
+    });
+
+    it('does not affect an ordinary update', async () => {
+      mockRequest.mockImplementation(async (method: string) =>
+        (method === 'GET' ? { expense: { id: 77, deleted_at: null } } : { expenses: [{ id: 77, deleted_at: null }] }) as never,
+      );
+      const { result } = await confirmedCall(harness, mockRequest, 'sw_update_expense', { expense_id: 77, description: 'x' });
+      expect(result.isError).toBeFalsy();
+      expect(parseToolResult<Record<string, unknown>>(result)).not.toHaveProperty('imported_transaction_linked');
+    });
+  });
 });

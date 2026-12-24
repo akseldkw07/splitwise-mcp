@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   annotationProblems,
@@ -16,6 +17,7 @@ import { registerReceiptTools } from '../src/tools/receipts.js';
 import { registerUtilityTools } from '../src/tools/utilities.js';
 import { registerUploadTools } from '../src/tools/uploads.js';
 import { registerBatchTools } from '../src/tools/batch.js';
+import { registerImportTools } from '../src/tools/imports.js';
 
 // Verify the tool registry covers all expected tools: every registrar on one
 // server, read back through `tools/list` (annotations and _meta included).
@@ -32,6 +34,7 @@ const expected = [
   'sw_undelete_expense', 'sw_attach_receipt', 'sw_get_receipt', 'sw_get_upload_url',
   'sw_get_notifications', 'sw_get_categories', 'sw_get_currencies',
   'sw_get_comments', 'sw_create_comment', 'sw_delete_comment',
+  'sw_list_imported_transactions', 'sw_list_imported_transaction_sources', 'sw_list_wallet_card_accounts',
   'sw_confirm', 'sw_batch',
 ];
 
@@ -48,6 +51,7 @@ describe('tool registry', () => {
       registerReceiptTools(server, client);
       registerUtilityTools(server, client);
       registerUploadTools(server, client);
+      registerImportTools(server, client);
       registerHealthcheckTools(server, client);
       registerBatchTools(server, client);
     });
@@ -63,6 +67,24 @@ describe('tool registry', () => {
   // renamed. Catch that here rather than in a published bundle.
   it('matches the tool list advertised in manifest.json', () => {
     expect(checkManifestRoster({ root: ROOT, registered })).toEqual([]);
+  });
+
+  // Same drift, on the page people read first.
+  it('matches the tool count and tool tables in README.md', () => {
+    const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+    const rows = [...readme.matchAll(/^\| `(sw_\w+)` \|/gm)].map((m) => m[1]);
+    expect(rows.sort()).toEqual([...registered].sort());
+    expect(readme).toContain(`\n${registered.length} tools.`);
+  });
+
+  it('documents every server.json setting in README.md', () => {
+    const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+    const { packages } = JSON.parse(readFileSync(join(ROOT, 'server.json'), 'utf8')) as {
+      packages: { environmentVariables?: { name: string }[] }[];
+    };
+    const names = packages.flatMap((p) => p.environmentVariables ?? []).map((v) => v.name);
+    expect(names).not.toEqual([]);
+    expect(names.filter((n) => !readme.includes(`| \`${n}\` |`))).toEqual([]);
   });
 
   it('meets the fleet annotation rules', () => {

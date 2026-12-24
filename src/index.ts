@@ -10,6 +10,7 @@ import { registerReceiptTools } from './tools/receipts.js';
 import { registerUploadTools } from './tools/uploads.js';
 import { registerBatchTools } from './tools/batch.js';
 import { registerUtilityTools } from './tools/utilities.js';
+import { registerImportTools } from './tools/imports.js';
 
 // runMcp builds the McpServer, applies the registrars (threading `client`
 // through as deps), prints the banner to stderr, wires graceful shutdown, and
@@ -22,7 +23,7 @@ import { registerUtilityTools } from './tools/utilities.js';
 // client into the same registrars instead of this singleton.
 await runMcp({
   name: 'splitwise-mcp',
-  version: '3.7.3', // x-release-please-version
+  version: '3.10.1', // x-release-please-version
   deps: client,
   banner:
     '[splitwise-mcp] This project was developed and is maintained by AI (Claude Sonnet 4.6). Use at your own discretion.',
@@ -35,6 +36,7 @@ await runMcp({
     registerReceiptTools,
     registerUploadTools,
     registerUtilityTools,
+    registerImportTools,
     // Last: sw_batch lists the writes registered before it.
     registerBatchTools,
   ],
